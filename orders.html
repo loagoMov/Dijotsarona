@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders Queue — Dijo Tsa Rona Admin</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <div class="admin-layout">
+
+    <!-- 1. Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+        <h1>Dijo Tsa Rona</h1>
+        <p>Restaurant Admin</p>
+        </div>
+    
+        <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item">
+            <i class="fas fa-home"></i> Dashboard
+        </a>
+        <a href="orders.html" class="nav-item active">
+            <i class="fas fa-list"></i> Orders
+            <span class="badge">5</span>
+        </a>
+        <a href="menu.html" class="nav-item">
+            <i class="fas fa-utensils"></i> Menu
+        </a>
+        <a href="settings.html" class="nav-item">
+            <i class="fas fa-cog"></i> Settings
+        </a>
+        </nav>
+    
+        <div class="sidebar-footer">
+        Need help? Contact support
+        </div>
+    </aside>
+
+    <!-- 2. Main Content -->
+    <div class="main-content">
+
+    <!-- Top Header -->
+    <header class="top-header">
+        <div class="header-left">
+        <span class="status-badge open">
+            <span>●</span> Open
+        </span>
+        </div>
+
+        <div class="header-right">
+        <button class="notification-btn">
+            <i class="fa-solid fa-bell"></i>
+            <span class="dot"></span>
+        </button>
+
+        <div class="user-menu">
+            <div class="user-avatar">K</div>
+            <span>Kagiso</span>
+        </div>
+        </div>
+    </header>
+
+    <!-- Page Content -->
+    <main class="page-content">
+
+        <!-- Page header -->
+        <div class="page-header">
+        <div>
+            <h1>Orders Queue</h1>
+            <p style="color: var(--text-muted); margin-top: 0.15rem;">
+                <span style="background: var(--danger); color: white; padding: 0.1rem 0.6rem; border-radius: 999px; font-weight: 600; font-size: 0.8rem;" data-pending-count>0</span>            pending orders needing attention
+            </p>
+        </div>
+        <button class="btn" style="background: var(--cream); color: var(--text-dark);" data-refresh-orders>
+            <i class="fas fa-sync-alt"></i> Refresh
+        </button>        
+        </div>
+    
+        <!-- Status Filter Tabs -->
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem;">
+            <button class="btn btn-primary" data-status-filter="all" style="padding: 0.4rem 1.2rem; font-size: 0.85rem;">All</button>
+            <button class="btn" data-status-filter="received" style="background: var(--cream); color: var(--text-dark); padding: 0.4rem 1.2rem; font-size: 0.85rem;">Received</button>
+            <button class="btn" data-status-filter="preparing" style="background: var(--cream); color: var(--text-dark); padding: 0.4rem 1.2rem; font-size: 0.85rem;">Preparing</button>
+            <button class="btn" data-status-filter="ready" style="background: var(--cream); color: var(--text-dark); padding: 0.4rem 1.2rem; font-size: 0.85rem;">Ready for pickup</button>
+            <button class="btn" data-status-filter="completed" style="background: var(--cream); color: var(--text-dark); padding: 0.4rem 1.2rem; font-size: 0.85rem;">Completed</button>
+            <button class="btn" data-status-filter="cancelled" style="background: var(--cream); color: var(--text-dark); padding: 0.4rem 1.2rem; font-size: 0.85rem;">Cancelled</button>
+        </div>
+    
+        <!-- Order Cards -->
+        <div style="display: flex; flex-direction: column; gap: 1rem;" data-order-container>
+            <!-- Orders will be rendered here by TypeScript -->
+        </div>
+
+        </div>    
+    </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/orders.js"></script>
+  
+</body>
+</html>
