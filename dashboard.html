@@ -9,138 +9,141 @@
 </head>
 <body>
 
-  <div class="admin-layout">
+    <div class="admin-layout">
 
-    <!-- 1. Sidebar -->
-    <aside class="sidebar">
-        <div class="sidebar-brand">
-        <h1>Dijo Tsa Rona</h1>
-        <p>Restaurant Admin</p>
-        </div>
-    
-        <nav class="sidebar-nav">
-        <a href="dashboard.html" class="nav-item active">
-            <i class="fas fa-home"></i> Dashboard
-        </a>
-        <a href="orders.html" class="nav-item">
-            <i class="fas fa-list"></i> Orders
-            <span class="badge">5</span>
-        </a>
-        <a href="menu.html" class="nav-item">
-            <i class="fas fa-utensils"></i> Menu
-        </a>
-        <a href="settings.html" class="nav-item">
-            <i class="fas fa-cog"></i> Settings
-        </a>
-        </nav>
-    
-        <div class="sidebar-footer">
-        Need help? Contact support
-        </div>
-  </aside>
-
-    <!-- 2. Main Content -->
-    <div class="main-content">
-
-        <!-- Top Header -->
-        <header class="top-header">
-            <div class="header-left">
-                <span class="status-badge open">
-                    <span>●</span> Open
-                </span>
-            </div>
-
-            <div class="header-right">
-                <button class="notification-btn">
-                    <i class="fa-solid fa-bell"></i>
-                    <span class="dot"></span>
-                </button>
-
-                <div class="user-menu">
-                    <div class="user-avatar">K</div>
-                    <span>Kagiso</span>
-                </div>
-            </div>
-        </header>
-        <!-- Page Content -->
-        <main class="page-content">
-            <div class="page-header">
-                <div>
-                    <h1>Good morning, Kagiso</h1>
-                    <p style="color: var(--text-muted); margin-top: 0.25rem;">
-                    Here's what's happening at Dijo Tsa Rona today.
-                    </p>
-                </div>
+        <!-- 1. Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h1>Dijo Tsa Rona</h1>
+                <p>Restaurant Admin</p>
             </div>
         
-            <!-- Metrics -->
-            <div class="metrics-grid">
-                <div class="metric-card">
-                    <div class="label">Orders Awaiting</div>
-                    <div class="value" data-metric-awaiting>0</div>
-                    <div class="sub">● Needs attention</div>
-                </div>
-
-                <div class="metric-card">
-                    <div class="label">In Preparation</div>
-                    <div class="value" data-metric-preparing>0</div>
-                    <div class="sub">● Currently cooking</div>
-                </div>
-
-                <div class="metric-card">
-                    <div class="label">Revenue Today</div>
-                    <div class="value" data-metric-revenue>P 0.00</div>
-                    <div class="sub">↑ Today's sales</div>
-                </div>
-
-                <div class="metric-card">
-                    <div class="label">Total Orders Today</div>
-                    <div class="value" data-metric-total>0</div>
-                    <div class="sub">Across all channels</div>
-                </div>
-            </div>
-
-            <!-- Bottom Grid -->
-            <div class="dashboard-grid">
-
-            <!-- Left side: Menu Availability -->
-            <div class="card">
-                <h3 style="margin-bottom: 1rem; color: var(--navy);">Menu Availability</h3>
-                <p style="font-weight: 600; margin-bottom: 1rem;" data-menu-availability>
-                    Loading...
-                </p>
-                <div data-sold-out-items>
-                    <!-- Sold out items will be rendered here by TypeScript -->
-                </div>
-                <a href="menu.html" style="display: inline-block; margin-top: 1rem; color: var(--navy); font-weight: 600;">
-                    View full menu →
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item active">
+                    <i class="fas fa-home"></i> Dashboard
                 </a>
-            </div>  
+                <a href="orders.html" class="nav-item">
+                    <i class="fas fa-list"></i> Orders
+                    <span class="badge">5</span>
+                </a>
+                <a href="menu.html" class="nav-item">
+                    <i class="fas fa-utensils"></i> Menu
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <i class="fas fa-cog"></i> Settings
+                </a>
+            </nav>
+        
+            <div class="sidebar-footer">
+            Need help? Contact support
+            </div>
+    </aside>
 
-            <!-- Right side: Recent Activity + Shortcuts -->
-            <div>
-                <div class="card" style="margin-bottom: 1.25rem;">
-                    <h3 style="margin-bottom: 1rem; color: var(--navy);">Recent Activity</h3>
-                    <div data-recent-activity>
-                        <!-- Recent activity will be rendered here by TypeScript -->
+        <!-- 2. Main Content -->
+        <div class="main-content">
+
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <span class="status-badge open">
+                        <span>●</span> Open
+                    </span>
+                </div>
+
+                <div class="header-right">
+                    <button class="notification-btn">
+                        <i class="fa-solid fa-bell"></i>
+                        <span class="dot"></span>
+                    </button>
+
+                    <div class="user-menu">
+                        <div class="user-avatar">K</div>
+                        <span>Kagiso</span>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Page Content -->
+            <main class="page-content">
+                <div class="page-header">
+                    <div>
+                        <h1>Good morning, Kagiso</h1>
+                        <p style="color: var(--text-muted); margin-top: 0.25rem;">
+                        Here's what's happening at Dijo Tsa Rona today.
+                        </p>
+                    </div>
+                </div>
+            
+                <!-- Metrics -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="label">Orders Awaiting</div>
+                        <div class="value" data-metric-awaiting>0</div>
+                        <div class="sub">● Needs attention</div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="label">In Preparation</div>
+                        <div class="value" data-metric-preparing>0</div>
+                        <div class="sub">● Currently cooking</div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="label">Revenue Today</div>
+                        <div class="value" data-metric-revenue>P 0.00</div>
+                        <div class="sub">↑ Today's sales</div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="label">Total Orders Today</div>
+                        <div class="value" data-metric-total>0</div>
+                        <div class="sub">Across all channels</div>
                     </div>
                 </div>
 
-                <a href="orders.html" class="shortcut-btn">
-                    <span><i class="fas fa-list"></i> View Orders</span>
-                    <span>→</span>
-                </a>
+                <!-- Bottom Grid -->
+                <div class="dashboard-grid">
 
-                <a href="menu.html" class="shortcut-btn secondary">
-                    <span><i class="fas fa-utensils"></i> Manage Menu</span>
-                    <span>→</span>
-                </a>
-            </div>            
-        </div>        
-        </main>
+                    <!-- Left side: Menu Availability -->
+                    <div class="card">
+                        <h3 style="margin-bottom: 1rem; color: var(--navy);">Menu Availability</h3>
+                        <p style="font-weight: 600; margin-bottom: 1rem;" data-menu-availability>
+                            Loading...
+                        </p>
+                        <div data-sold-out-items>
+                            <!-- Sold out items will be rendered here by TypeScript -->
+                        </div>
+                        <a href="menu.html" style="display: inline-block; margin-top: 1rem; color: var(--navy); font-weight: 600;">
+                            View full menu →
+                        </a>
+                    </div> 
+                
+
+                    <!-- Right side: Recent Activity + Shortcuts -->
+                    <div>
+                        <div class="card" style="margin-bottom: 1.25rem;">
+                            <h3 style="margin-bottom: 1rem; color: var(--navy);">Recent Activity</h3>
+                            <div data-recent-activity>
+                                <!-- Recent activity will be rendered here by TypeScript -->
+                            </div>
+                        </div>
+
+                        <a href="orders.html" class="shortcut-btn">
+                            <span><i class="fas fa-list"></i> View Orders</span>
+                            <span>→</span>
+                        </a>
+
+                        <a href="menu.html" class="shortcut-btn secondary">
+                            <span><i class="fas fa-utensils"></i> Manage Menu</span>
+                            <span>→</span>
+                        </a>
+                    </div>
+                </div>
+            </main>
         </div>
     </div>
 
+    <!--Javascript-->
     <script type="module" src="js/dashboard.js"></script>
 
 </body>

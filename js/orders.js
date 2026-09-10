@@ -226,14 +226,6 @@ statusFilters.forEach(button => {
 // Refresh Button
 if (refreshBtn) {
     refreshBtn.addEventListener('click', () => {
-        orders = getOrders();
-        renderOrders();
-        console.log('Orders refreshed');
-    });
-}
-// Refresh Button
-if (refreshBtn) {
-    refreshBtn.addEventListener('click', () => {
         // Show loading state
         const originalText = refreshBtn.innerHTML;
         refreshBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Refreshing...';

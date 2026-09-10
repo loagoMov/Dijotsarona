@@ -29,32 +29,57 @@
 }
 
 body {
-    font-family: 'Poppins', sans-serif;    
-    color: var(--text-dark);
-    line-height: 1.5;
-    min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  line-height: 1.5;
+  min-height: 100vh;
 }
 
 .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
   padding: 0.7rem 1.4rem;
+  border: none;
   border-radius: var(--radius-sm);
   font-weight: 600;
-  /* Add: */
-  text-transform: uppercase;      /* All caps buttons */
-  letter-spacing: 0.5px;          /* More spacing between letters */
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
 }
 
 .btn-primary {
   background: var(--navy);
   color: var(--white);
-  /* Add: */
   transition: all 0.3s ease;
 }
 
 .btn-primary:hover {
-  background: var(--white);
-  color: var(--navy);
+  background: var(--navy-light);
   transform: scale(1.02);
+}
+
+.btn-secondary {
+  background: var(--cream);
+  color: var(--text-dark);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  background: var(--border);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: white;
+}
+
+.btn-sm {
+  padding: 0.4rem 0.9rem;
+  font-size: 0.85rem;
 }
 
 /* Admin Dashboard Styles */
@@ -346,12 +371,9 @@ the flexbox is put the sidebar and main content side by side*/
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--navy);
-    /* Change to gradient: */
-    background: linear-gradient(135deg, var(--navy), var(--navy-dark));
-    /* Or add pattern: */
-    background-image: url('pattern.png');
+    background-image: linear-gradient(135deg, rgba(0, 32, 91, 0.8), rgba(0, 15, 45, 0.8)),url(../background_image.jpg);
     background-size: cover;
+    background-position: center;
 }  
 
   .login-card {
@@ -378,6 +400,12 @@ the flexbox is put the sidebar and main content side by side*/
     font-weight: 400;
     color: var(--text-muted);
     margin-top: 0.15rem;
+  }
+
+  .brand-logo {
+    width: 80px;        /* Adjust size to fit your logo design */
+    height: auto;       /* Keeps the image aspect ratio perfect */
+    margin-bottom: 4px; /* Optional extra breathing room above the text */
   }
   
   .login-location {
@@ -563,3 +591,65 @@ the flexbox is put the sidebar and main content side by side*/
     transform: translateX(18px);
   }
   
+
+  /* -- FORM STYLES -- */
+.form-group {
+  margin-bottom: 1.25rem;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: var(--text-dark);
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  font: inherit;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--navy);
+}
+
+/* ========================================
+   MODAL
+   ======================================== */
+   [data-modal] {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  [data-modal].open,
+  [data-modal][style*="flex"] {
+    display: flex;
+  }
+  
+  [data-modal] > div {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: var(--radius);
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-lg);
+  }

@@ -260,14 +260,6 @@ statusFilters.forEach(button => {
     });
 });
 
-// Refresh Button
-if (refreshBtn) {
-    refreshBtn.addEventListener('click', () => {
-        orders = getOrders();
-        renderOrders();
-        console.log('Orders refreshed');
-    });
-}
 
 // Refresh Button
 if (refreshBtn) {

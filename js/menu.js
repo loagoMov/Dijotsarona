@@ -67,70 +67,42 @@ function renderMenuItems() {
     // Render cards
     menuGrid.innerHTML = filteredItems.map(item => createMenuItemCard(item)).join('');
     console.log('Rendered', filteredItems.length, 'cards');
-    // Re-attach event listeners to dynamic elements
-    attachDynamicEventListeners();
 }
 // ============================================
-// ATTACH EVENT LISTENERS TO DYNAMIC ELEMENTS
+// EVENT DELEGATION (better approach)
 // ============================================
-function attachDynamicEventListeners() {
-    // Get all toggle switches
-    const toggles = document.querySelectorAll('[data-toggle-availability]');
-    toggles.forEach(toggle => {
-        toggle.removeEventListener('change', handleToggleChange);
-        toggle.addEventListener('change', handleToggleChange);
-    });
-    // Get all edit buttons
-    const editButtons = document.querySelectorAll('[data-edit-item]');
-    editButtons.forEach(button => {
-        button.removeEventListener('click', handleEditClick);
-        button.addEventListener('click', handleEditClick);
-    });
-    // Get all delete buttons
-    const deleteButtons = document.querySelectorAll('[data-delete-item]');
-    deleteButtons.forEach(button => {
-        button.removeEventListener('click', handleDeleteClick);
-        button.addEventListener('click', handleDeleteClick);
-    });
-    console.log('Event listeners attached to', {
-        toggles: toggles.length,
-        editButtons: editButtons.length,
-        deleteButtons: deleteButtons.length
-    });
-}
-// ============================================
-// EVENT HANDLERS
-// ============================================
-function handleToggleChange(e) {
-    const target = e.target;
-    const itemId = target.dataset.itemId;
-    const isChecked = target.checked;
-    if (itemId) {
-        console.log('Toggle changed:', itemId, isChecked);
-        toggleAvailability(itemId, isChecked);
-    }
-}
-function handleEditClick(e) {
-    e.preventDefault();
-    e.stopPropagation();
-    const button = e.currentTarget;
-    const itemId = button.dataset.editItem;
-    if (itemId) {
-        console.log('Edit clicked:', itemId);
-        openModal(itemId);
-    }
-}
-function handleDeleteClick(e) {
-    e.preventDefault();
-    e.stopPropagation();
-    const button = e.currentTarget;
-    const itemId = button.dataset.deleteItem;
-    if (itemId) {
-        console.log('Delete clicked:', itemId);
-        if (confirm('Are you sure you want to delete this item?')) {
-            deleteItem(itemId);
+if (menuGrid) {
+    // Handle toggle changes
+    menuGrid.addEventListener('change', (e) => {
+        const target = e.target;
+        if (target.matches('[data-toggle-availability]')) {
+            const itemId = target.dataset.itemId;
+            if (itemId) {
+                toggleAvailability(itemId, target.checked);
+            }
         }
-    }
+    });
+    // Handle edit & delete clicks
+    menuGrid.addEventListener('click', (e) => {
+        const target = e.target;
+        const button = target.closest('button');
+        if (!button)
+            return;
+        // Edit
+        if (button.hasAttribute('data-edit-item')) {
+            const itemId = button.getAttribute('data-edit-item');
+            if (itemId) {
+                openModal(itemId);
+            }
+        }
+        // Delete
+        if (button.hasAttribute('data-delete-item')) {
+            const itemId = button.getAttribute('data-delete-item');
+            if (itemId && confirm('Are you sure you want to delete this item?')) {
+                deleteItem(itemId);
+            }
+        }
+    });
 }
 // ============================================
 // CREATE MENU ITEM CARD
